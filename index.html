@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أبطال جدول الضرب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stars-bg" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">×</div>
+      <div><strong>أبطال جدول الضرب</strong><span>متعة التعلم والتحدي</span></div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="soundBtn" title="الصوت">🔊</button>
+      <button class="icon-btn" id="leaderBtn" title="لوحة الترتيب">🏆</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="screen active" id="welcomeScreen">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">جاهز للتحدي؟</span>
+          <h1>أتقن جدول الضرب<br><em>واصبح بطلاً!</em></h1>
+          <p>اختر جدولك المفضل، أجب عن الأسئلة، واجمع النجوم والنقاط لتصل إلى القمة.</p>
+        </div>
+        <div class="mascot" aria-label="طالب يحلق بطائرته">
+          <div class="planet">★</div>
+          <div class="rocket">🚀</div>
+        </div>
+      </div>
+
+      <div class="setup-card">
+        <div class="names-strip">
+          <span><small>الطالبة</small><strong>ميرنا الثبيتي</strong></span>
+          <span><small>المعلمة</small><strong>قمر الحازمي</strong></span>
+        </div>
+        <label for="studentName">اسم البطل</label>
+        <div class="name-row">
+          <input id="studentName" type="text" maxlength="30" placeholder="اكتب اسمك هنا..." autocomplete="name">
+          <button class="start-mini" id="focusTableBtn">ابدأ</button>
+        </div>
+        <p class="error" id="nameError"></p>
+
+        <h2>اختر التحدي</h2>
+        <div class="table-grid" id="tableGrid"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="gameScreen">
+      <div class="game-layout">
+        <aside class="game-stats">
+          <div class="avatar" id="avatar">ب</div>
+          <strong id="playerName">البطل</strong>
+          <div class="stat"><span>المستوى</span><b id="levelValue">١</b></div>
+          <div class="stat"><span>النجوم</span><b id="starsValue">٠ ★</b></div>
+          <div class="stat"><span>النقاط</span><b id="scoreValue">٠</b></div>
+        </aside>
+
+        <div class="game-card">
+          <div class="progress-head">
+            <button class="back-btn" id="exitBtn">← خروج</button>
+            <span id="questionCounter">السؤال ١ من ١٠</span>
+          </div>
+          <div class="progress"><div id="progressBar"></div></div>
+          <div class="question-box">
+            <span class="question-label" id="questionLabel">جدول الضرب</span>
+            <div class="equation" id="equation">٢ × ٣ = ؟</div>
+          </div>
+          <div class="answers" id="answers"></div>
+          <div class="feedback" id="feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="resultScreen">
+      <div class="result-card">
+        <div class="trophy">🏆</div>
+        <span class="eyebrow" id="resultEyebrow">تحدٍ رائع!</span>
+        <h2 id="resultTitle">أحسنت يا بطل</h2>
+        <p id="resultMessage"></p>
+        <div class="result-stats">
+          <div><span>النقاط</span><b id="finalScore">٠</b></div>
+          <div><span>الإجابات الصحيحة</span><b id="finalCorrect">٠ من ١٠</b></div>
+          <div><span>النجوم</span><b id="finalStars">٠ ★</b></div>
+        </div>
+        <div class="result-actions">
+          <button class="primary" id="replayBtn">إعادة اللعب</button>
+          <button class="secondary" id="homeBtn">الصفحة الرئيسية</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="leaderModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="close-btn" id="closeLeader">×</button>
+      <h2>🏆 لوحة الأبطال</h2>
+      <div class="leader-list" id="leaderList">
+        <p>جارٍ تحميل النتائج...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
